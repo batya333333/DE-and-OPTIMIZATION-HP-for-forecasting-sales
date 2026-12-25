@@ -1,0 +1,15 @@
+venv/
+.venv/
+.idea/
+__pycache__/
+.pytest_cache/
+.DS_Store
+outputs/run.log
+mock_kaggle.csvvenv/
+.venv/
+.idea/
+__pycache__/
+.pytest_cache/
+.DS_Store
+outputs/run.log
+mock_kaggle.csv

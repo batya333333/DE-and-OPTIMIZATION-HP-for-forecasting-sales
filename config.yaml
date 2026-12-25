@@ -1,0 +1,25 @@
+data: mock_kaggle.csv
+output_dir: outputs
+seed: 42
+horizon: 21
+cv_splits: 3
+
+model:
+  # Early stopping chooses the actual number of trees within this limit.
+  max_trees: 400
+  early_stop_days: 28
+  patience: 25
+
+search:
+  # Each search method evaluates this many candidate configurations.
+  budget: 32
+  de:
+    population_size: 8
+    mutation: 0.8
+    crossover: 0.7
+  space:
+    # DE and random search choose values within these ranges.
+    learning_rate: {min: 0.01, max: 0.2, scale: log}
+    # num_leaves limits the number of leaves per tree.
+    num_leaves: {min: 6, max: 48, scale: int}
+    min_child_samples: {min: 8, max: 70, scale: int}
